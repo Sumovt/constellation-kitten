@@ -32,7 +32,8 @@ const defaults=[['喝足夠的水','daily'],['活動身體 30 分鐘','daily'],[
 let state=load();function fresh(){return {xp:0,coins:0,streak:0,lastDone:'',tasks:defaults.map((x,i)=>({id:i+1,name:x[0],type:x[1],done:false})),cards:[],dailyQuote:'',quoteDate:'',mode:'gentle',seasonStart:todayISO(),dayStamp:todayISO(),drawn:false,taskId:5}}
 function load(){try{return {...fresh(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return fresh()}}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
-function todayISO(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}\nfunction periodKey(type,date=todayISO()){if(type==='monthly')return date.slice(0,7);if(type==='weekly'){let d=new Date(date+'T12:00:00');let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}return date}
+function todayISO(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function periodKey(type,date=todayISO()){if(type==='monthly')return date.slice(0,7);if(type==='weekly'){let d=new Date(date+'T12:00:00');let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}return date}
 function dayNumber(){return Math.min(90,Math.max(1,Math.floor((new Date(todayISO())-new Date(state.seasonStart))/86400000)+1))}
 function level(){return Math.min(100,Math.floor(state.xp/100)+1)}
 function say(t){document.getElementById('comment').textContent=t}
